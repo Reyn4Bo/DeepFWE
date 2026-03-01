@@ -1,0 +1,35 @@
+data:
+  dataset: hcp_aging
+  root_dir: /path/to/hcp_aging
+  b_values: [1500, 3000]
+  b_remap: {1500: 1000}
+  num_directions: 99
+  sh_degree: 8
+  train_subjects: 40
+  val_subjects: 5
+  test_subjects: 5
+
+model:
+  num_shells: 3
+  sh_degree: 8
+  s2_channels: [1, 20, 22]
+  so3_channels: [22, 24, 26, 28]
+  bandlimits: [20, 10, 10, 6, 3, 1]
+  fc_hidden: [256, 128]
+  dropout: 0.1
+
+training:
+  epochs: 50
+  batch_size: 4096
+  lr: 1e-4
+  weight_decay: 1e-5
+  l1_reg: 1e-5
+  freeze_backbone: true
+  seed: 42
+
+loss:
+  type: rmse
+
+output:
+  checkpoint_dir: checkpoints
+  log_dir: logs

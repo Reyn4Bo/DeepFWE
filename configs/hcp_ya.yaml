@@ -1,0 +1,34 @@
+data:
+  dataset: hcp_ya
+  root_dir: /path/to/hcp_ya
+  b_values: [1000, 2000, 3000]
+  num_directions: 90
+  sh_degree: 8
+  train_subjects: 200
+  val_subjects: 10
+  test_subjects: 10
+
+model:
+  num_shells: 3
+  sh_degree: 8
+  s2_channels: [1, 20, 22]
+  so3_channels: [22, 24, 26, 28]
+  bandlimits: [20, 10, 10, 6, 3, 1]
+  fc_hidden: [256, 128]
+  dropout: 0.1
+
+training:
+  epochs: 200
+  batch_size: 4096
+  lr: 1e-3
+  weight_decay: 1e-5
+  l1_reg: 1e-5
+  scheduler: cosine
+  seed: 42
+
+loss:
+  type: rmse
+
+output:
+  checkpoint_dir: checkpoints
+  log_dir: logs
